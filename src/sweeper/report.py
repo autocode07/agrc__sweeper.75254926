@@ -78,9 +78,8 @@ def print_report(reports):
     _generate_report(print, reports)
 
 def _get_file_name(report):
-    title = report['title'].replace(' ', '')
-
-    return f'{report["feature_class"]}_{title}_{len(report["issues"])}.txt'
+    """TODO: Implement this function"""
+    pass
 
 def _create_report_directory(parent_directory):
     now = datetime.now().strftime('%Y%m%d_%H%M')

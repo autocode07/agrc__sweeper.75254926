@@ -67,33 +67,10 @@ class DuplicateTest():
 
 
     def try_fix(self):
-        '''a method that tries to remove the duplicate records
-        '''
-        report = {'title': 'Duplicate Try Fix', 'feature_class': self.table_name, 'issues': [], 'fixes': []}
-
-        if len(self.oids_with_issues) == 0:
-            return report
-
-        sql = f'"OBJECTID" IN ({",".join([str(oid) for oid in self.oids_with_issues])})'
-        temp_feature_layer = 'temp_layer'
-
-        with arcpy.EnvManager(workspace=self.workspace):
-            try:
-                duplicate_features = arcpy.management.MakeFeatureLayer(self.table_name, temp_feature_layer, sql)
-
-                print(f'attempting to delete {len(self.oids_with_issues)} duplicate records')
-
-                arcpy.management.DeleteFeatures(duplicate_features)
-            except Exception as error:
-                error_message = f'unable to delete features {error}'
-                report['issues'].append(error_message)
-            finally:
-                if arcpy.Exists(temp_feature_layer):
-                    arcpy.management.Delete(temp_feature_layer)
-
-            report['fixes'].append(f'{len(self.oids_with_issues)} records deleted successfully')
-
-        return report
+        """a method that tries to remove the duplicate records
+        """
+        """TODO: Implement this function"""
+        pass
 
     def clone(self, table_name):
         print(f'cloning to {table_name}')

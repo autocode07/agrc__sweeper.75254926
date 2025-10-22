@@ -32,27 +32,10 @@ class EmptyTest():
 
 
     def try_fix(self):
-        '''A method to that attempts to remove records with empty geometries
-        '''
-        report = {'title': 'Empty Try Fix', 'feature_class': self.table_name, 'issues': [], 'fixes': []}
-        if len(self.oids_with_issues) == 0:
-            return report
-
-        #: for point, polylines, or polygons
-        fields = ['OID@']
-        query = f'OBJECTID IN ({",".join([str(oid) for oid in self.oids_with_issues])})'
-
-        with arcpy.EnvManager(workspace=self.workspace):
-            with arcpy.da.UpdateCursor(self.table_name, fields, query) as update_cursor:
-                for oid, in update_cursor:
-                    if oid not in self.oids_with_issues:
-                        continue
-
-                    update_cursor.deleteRow()
-
-        report['fixes'].append(f'{len(self.oids_with_issues)} records deleted successfully')
-
-        return report
+        """A method to that attempts to remove records with empty geometries
+        """
+        """TODO: Implement this function"""
+        pass
 
     def clone(self, table_name):
         print(f'cloning to {table_name}')

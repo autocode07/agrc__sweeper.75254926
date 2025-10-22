@@ -67,45 +67,14 @@ def main():
 
 
 def execute_sweepers(closet, try_fix):
-    '''
+    """
     orchestrate the sweeper calls.
 
     closet: array of sweepers.
     try_fix: bool whether to fix or not.
-    '''
-
-    feature_class_names = []
-    reports = []
-
-    def run_tool(tool):
-        reports.append(tool.sweep())
-
-        if try_fix:
-            reports.append(tool.try_fix())
-
-            #: run sweeper again to ensure all errors were fixed.
-            reports.append(tool.sweep())
-
-    print(f'running {len(closet)} sweepers. try fix: {try_fix}')
-    for tool in closet:
-        if tool.table_name:
-            run_tool(tool)
-
-            continue
-
-        print('missing table, executing over workspace')
-
-        #: get feature class names once
-        if len(feature_class_names) == 0:
-            feature_class_names = workspace_info.get_featureclasses(tool.workspace)
-
-        #: explode sweeper class for each feature class
-        for table_name in feature_class_names:
-            new_tool = tool.clone(table_name)
-
-            run_tool(new_tool)
-
-    return reports
+    """
+    """TODO: Implement this function"""
+    pass
 
 
 if __name__ == '__main__':
