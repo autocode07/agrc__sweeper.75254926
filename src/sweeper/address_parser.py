@@ -61,6 +61,12 @@ class Address():
     zip_code = None
     po_box = None
 
+    def __repr__(self):
+        properties = vars(self)
+        properties.update({'normalized': self.normalized})
+
+        return f'Parsed Address:\n{pprint.pformat(properties)}'
+
     def __init__(self, address_text):
         parts, parsed_as = usaddress.tag(address_text.replace('.', ''), TAG_MAPPING)
         if parsed_as not in ['Street Address', 'PO Box']:
@@ -114,12 +120,6 @@ class Address():
             #: strip `#` if there is a unit type
             elif self.unit_id.startswith('#') and self.unit_type is not None:
                 self.unit_id = self.unit_id[1:].strip()
-
-    def __repr__(self):
-        properties = vars(self)
-        properties.update({'normalized': self.normalized})
-
-        return f'Parsed Address:\n{pprint.pformat(properties)}'
 
     @property
     def normalized(self):
