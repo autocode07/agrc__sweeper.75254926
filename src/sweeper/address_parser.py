@@ -126,8 +126,6 @@ class Address():
         '''
         getter for normalized address string
         '''
-        if self.po_box is not None:
-            return f'PO BOX {self.po_box}'
 
         parts = [
             self.address_number,
